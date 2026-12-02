@@ -3,6 +3,8 @@ import React from "react";
 import { towerLevels } from "../data";
 import styles from "./NarrativePanel.module.css";
 
+const PROGRESS_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
 export default function NarrativePanel({
   currentScene,
   sceneData,
@@ -90,7 +92,7 @@ export default function NarrativePanel({
         )}
 
         <div className={styles["progress-container"]}>
-          {Array.from({ length: 10 }).map((_, i) => {
+          {PROGRESS_STEPS.map((stepIndex) => {
             let isFilled = false;
             let isCurrent = false;
 
@@ -101,12 +103,12 @@ export default function NarrativePanel({
                   ? 4 + purificationStep
                   : 9;
 
-            if (i < currentIndex) isFilled = true;
-            if (i === currentIndex) isCurrent = true;
+            if (stepIndex < currentIndex) isFilled = true;
+            if (stepIndex === currentIndex) isCurrent = true;
 
             return (
               <div
-                key={i}
+                key={`progress-${stepIndex}`}
                 className={`
                                     ${styles["progress-pill"]} 
                                     ${isFilled ? styles.filled : ""} 

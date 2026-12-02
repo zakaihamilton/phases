@@ -13,6 +13,7 @@ export default function Controls({ navTo }) {
     <div className={styles.controlsContainer}>
       <div className={styles.controlsWrapper}>
         <button
+          type="button"
           onClick={() => navTo("up")}
           className={`${styles.btn} ${styles.btnUp}`}
           title="Previous Phase (Up)"
@@ -20,6 +21,7 @@ export default function Controls({ navTo }) {
           <ChevronUp size={24} />
         </button>
         <button
+          type="button"
           onClick={() => navTo("left")}
           className={`${styles.btn} ${styles.btnLeft}`}
           title="Previous Sub-Phase (Left)"
@@ -27,6 +29,7 @@ export default function Controls({ navTo }) {
           <ChevronLeft size={24} />
         </button>
         <button
+          type="button"
           onClick={() => navTo("down")}
           className={`${styles.btn} ${styles.btnDown}`}
           title="Next Phase (Down)"
@@ -34,6 +37,7 @@ export default function Controls({ navTo }) {
           <ChevronDown size={24} />
         </button>
         <button
+          type="button"
           onClick={() => navTo("right")}
           className={`${styles.btn} ${styles.btnRight}`}
           title="Next Sub-Phase (Right)"
@@ -41,7 +45,10 @@ export default function Controls({ navTo }) {
           <ChevronRight size={24} />
         </button>
         <button
-          onClick={() => (window.location.hash = "launcher")}
+          type="button"
+          onClick={() => {
+            window.location.hash = "launcher";
+          }}
           className={`${styles.btn} ${styles.btnHome}`}
           title="Back to Launcher"
         >

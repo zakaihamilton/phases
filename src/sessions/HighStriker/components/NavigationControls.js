@@ -16,6 +16,7 @@ export default function NavigationControls({
       className={`${styles["nav-controls"]} ${!hudVisible ? styles["hud-hidden"] : ""}`}
     >
       <button
+        type="button"
         className={styles["nav-btn"]}
         onClick={prevStepFn}
         disabled={currentScene === 0}
@@ -23,6 +24,7 @@ export default function NavigationControls({
         <ChevronLeft size={36} />
       </button>
       <button
+        type="button"
         className={styles["nav-btn"]}
         onClick={nextStepFn}
         disabled={currentScene === 5}

@@ -16,8 +16,11 @@ const Hub = ({ cardRefs, launchView, handleKeyDown, isTransitioning }) => (
     <div className={styles.cardsGrid}>
       {[...sessions].reverse().map((item, index) => (
         <button
+          type="button"
           key={item.id}
-          ref={(el) => (cardRefs.current[index] = el)}
+          ref={(el) => {
+            cardRefs.current[index] = el;
+          }}
           onClick={() => launchView(item.id)}
           onKeyDown={(e) => handleKeyDown(e, index)}
           className={`${styles.card} ${styles[item.id] || ""}`}

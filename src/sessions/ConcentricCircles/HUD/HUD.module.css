@@ -84,6 +84,18 @@
   cursor: pointer;
 }
 
+.collapsedTrigger {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .collapseBtn {
   position: absolute;
   top: 15px;

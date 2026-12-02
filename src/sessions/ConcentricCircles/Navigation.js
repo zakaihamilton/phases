@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FLAT_DATA, MAPPED_DATA } from "./Data.js";
 
 export function useNavigation() {
@@ -66,7 +66,7 @@ export function useNavigation() {
     }
   }, [activePath]);
 
-  const performNav = (direction) => {
+  const performNav = useCallback((direction) => {
     const now = Date.now();
     if (now - lastNavTime.current < navThrottleMs) return;
     lastNavTime.current = now;
@@ -94,7 +94,7 @@ export function useNavigation() {
       }
       return { p, s };
     });
-  };
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -144,7 +144,7 @@ export function useNavigation() {
       window.removeEventListener("touchstart", handleTouchStart);
       window.removeEventListener("touchend", handleTouchEnd);
     };
-  }, []);
+  }, [performNav]);
 
   const navTo = (direction) => {
     performNav(direction);

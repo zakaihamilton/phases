@@ -6,6 +6,7 @@ export default function TopRightControls({ hudVisible, setHudVisible }) {
   return (
     <div className={styles["top-right-controls"]}>
       <button
+        type="button"
         className={styles["icon-btn"]}
         onClick={() => setHudVisible((v) => !v)}
         title="Toggle HUD (Enter)"

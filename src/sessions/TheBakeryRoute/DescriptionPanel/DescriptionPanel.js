@@ -32,6 +32,7 @@ const DescriptionPanel = ({
           <h3 className={styles.descTitle}>{phase.name}</h3>
         </div>
         <button
+          type="button"
           onClick={() => setIsDescriptionOpen(!isDescriptionOpen)}
           className={styles.collapseBtn}
           title={isDescriptionOpen ? "Minimize" : "Expand"}

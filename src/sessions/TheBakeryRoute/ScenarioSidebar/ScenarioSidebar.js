@@ -8,6 +8,7 @@ const ScenarioSidebar = ({ phases, activePhaseId, setActivePhaseId }) => {
       {phases.map((phase, index) => (
         <div key={phase.id} className={styles.dotWrapper}>
           <button
+            type="button"
             onClick={() => setActivePhaseId(phase.id)}
             className={`${styles.timelineDot} ${activePhaseId === phase.id ? styles.timelineDotActive : ""} ${activePhaseId > phase.id ? styles.timelineDotCompleted : ""}`}
             title={phase.name}

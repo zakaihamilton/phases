@@ -5,7 +5,10 @@ import styles from "./BackButton.module.css";
 const BackButton = () => {
   return (
     <button
-      onClick={() => (window.location.hash = "launcher")}
+      type="button"
+      onClick={() => {
+        window.location.hash = "launcher";
+      }}
       className={styles.root}
     >
       <ArrowLeft size={20} />

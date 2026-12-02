@@ -86,13 +86,5 @@ export function useNavigation({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [
-    activePhaseId,
-    setActivePhaseId,
-    phases,
-    isSidebarOpen,
-    setIsSidebarOpen,
-    isDescriptionOpen,
-    setIsDescriptionOpen,
-  ]);
+  }, [setActivePhaseId, phases, setIsDescriptionOpen]);
 }

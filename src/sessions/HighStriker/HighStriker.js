@@ -11,19 +11,25 @@ export default function HighStriker() {
   const engineRef = useRef(null);
 
   const getInitialState = () => {
+    if (typeof window === "undefined") {
+      return { scene: 0, step: 0 };
+    }
     const hash = window.location.hash.replace("#", "");
     if (hash.startsWith("high-striker/")) {
       const parts = hash.replace("high-striker/", "").split("/");
-      const scene = parseInt(parts[0]);
-      const step = parseInt(parts[1]);
-      if (!isNaN(scene) && !isNaN(step)) {
-        return { scene, step };
+      const scene = Number.parseInt(parts[0], 10);
+      const step = Number.parseInt(parts[1], 10);
+      if (!Number.isNaN(scene) && !Number.isNaN(step)) {
+        return {
+          scene: Math.max(0, Math.min(scenes.length - 1, scene)),
+          step: Math.max(0, Math.min(towerLevels.length - 1, step)),
+        };
       }
     }
     return { scene: 0, step: 0 };
   };
 
-  const initialState = getInitialState();
+  const [initialState] = useState(getInitialState);
   const [currentScene, setCurrentScene] = useState(initialState.scene);
   const [purificationStep, setPurificationStep] = useState(initialState.step);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -39,28 +45,29 @@ export default function HighStriker() {
 
   useEffect(() => {
     if (canvasRef.current) {
+      const { scene: initScene, step: initStep } = initialState;
       engineRef.current = new GameEngine(canvasRef.current);
-      engineRef.current.purificationStep = purificationStep;
+      engineRef.current.purificationStep = initStep;
 
       // Sync engine with initial state immediately
-      if (currentScene >= 3 && currentScene < 5) {
-        engineRef.current.activeTargetLevel = towerLevels[purificationStep].id;
+      if (initScene >= 3 && initScene < 5) {
+        engineRef.current.activeTargetLevel = towerLevels[initStep].id;
       } else {
         engineRef.current.activeTargetLevel = -1;
       }
-      if (currentScene === 5) {
+      if (initScene === 5) {
         engineRef.current.playSequence("CONCLUSION", 0, null);
-      } else if (currentScene === 4) {
+      } else if (initScene === 4) {
         engineRef.current.playSequence(
           "FULL_HIT",
-          towerLevels[purificationStep].ratio,
+          towerLevels[initStep].ratio,
           null,
         );
-      } else if (currentScene === 3) {
+      } else if (initScene === 3) {
         engineRef.current.playSequence("SHOOT", 1.0, null);
-      } else if (currentScene === 2) {
+      } else if (initScene === 2) {
         engineRef.current.playSequence("SWING_IMPACT", 0, null);
-      } else if (currentScene === 1) {
+      } else if (initScene === 1) {
         engineRef.current.playSequence("WINDUP", 0, null);
       }
 
@@ -71,7 +78,7 @@ export default function HighStriker() {
         engineRef.current.stop();
       }
     };
-  }, []);
+  }, [initialState]);
 
   useEffect(() => {
     window.location.hash = `high-striker/${currentScene}/${purificationStep}`;
@@ -148,7 +155,7 @@ export default function HighStriker() {
         engine.playSequence("CONCLUSION", 0, null);
       }
     },
-    [currentScene, purificationStep, isAnimating],
+    [currentScene, purificationStep],
   );
 
   const nextStepFn = useCallback(

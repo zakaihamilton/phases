@@ -19,6 +19,7 @@ const Summary = ({ activeSubData }) => {
       stroke="currentColor"
       strokeWidth="2"
     >
+      <title>{isCollapsed ? "Expand Overview" : "Collapse Overview"}</title>
       <path d="M19 9l-7 7-7-7" />
     </svg>
   );
@@ -32,7 +33,9 @@ const Summary = ({ activeSubData }) => {
           <div
             className={`${styles.summaryGlass} ${isLeftCollapsed ? styles.collapsed : ""}`}
           >
-            <div
+            <button
+              type="button"
+              aria-expanded={!isLeftCollapsed}
               className={styles.summaryHeader}
               onClick={() => setIsLeftCollapsed(!isLeftCollapsed)}
             >
@@ -44,10 +47,10 @@ const Summary = ({ activeSubData }) => {
                   Overview
                 </h2>
               )}
-              <button className={styles.collapseBtn}>
+              <span className={styles.collapseBtn} aria-hidden="true">
                 <CollapseIcon isCollapsed={isLeftCollapsed} />
-              </button>
-            </div>
+              </span>
+            </button>
             {!isLeftCollapsed && (
               <div className={styles.summaryContent}>
                 <p className={styles.paragraph}>{paragraphs[0]}</p>
