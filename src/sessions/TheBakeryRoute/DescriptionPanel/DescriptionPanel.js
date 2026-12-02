@@ -1,17 +1,11 @@
 import { ChevronDown, Info } from "lucide-react";
-import React from "react";
 import styles from "./DescriptionPanel.module.css";
 
 const DescriptionPanel = ({
   phase,
-  phases,
   isDescriptionOpen,
   setIsDescriptionOpen,
 }) => {
-  const currentIndex = phases.findIndex((p) => p.id === phase.id);
-  const prevPhase = phases[currentIndex - 1];
-  const nextPhase = phases[currentIndex + 1];
-
   return (
     <div
       className={`${styles.descPane} ${!isDescriptionOpen ? styles.descPaneCollapsed : ""}`}

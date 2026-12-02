@@ -9,8 +9,8 @@
 }
 
 .nav-controls.hud-hidden {
-  opacity: 0 !important;
-  pointer-events: none !important;
+  opacity: 0;
+  pointer-events: none;
   transform: translateY(30px);
   visibility: hidden;
 }

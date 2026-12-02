@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import BackButton from "./BackButton";
 import DescriptionPanel from "./DescriptionPanel";
 import { useNavigation } from "./Navigation";
@@ -14,7 +14,7 @@ export default function TheBakeryRoute() {
     const parts = hash.split("/");
     if (parts[0] === "bakery-route" && parts[1]) {
       const id = parseInt(parts[1], 10);
-      if (!isNaN(id) && PHASES.some((p) => p.id === id)) {
+      if (!Number.isNaN(id) && PHASES.some((p) => p.id === id)) {
         return id;
       }
     }
@@ -30,9 +30,6 @@ export default function TheBakeryRoute() {
     activePhaseId,
     setActivePhaseId,
     phases: PHASES,
-    isSidebarOpen,
-    setIsSidebarOpen,
-    isDescriptionOpen,
     setIsDescriptionOpen,
   });
 
@@ -48,8 +45,6 @@ export default function TheBakeryRoute() {
       <div className={styles.canvasPane}>
         <PhaseVisualizer
           phase={activePhase}
-          isExpanded={true}
-          isSuperExpanded={true}
           isDescriptionOpen={isDescriptionOpen}
         />
       </div>
@@ -66,7 +61,6 @@ export default function TheBakeryRoute() {
 
       <DescriptionPanel
         phase={activePhase}
-        phases={PHASES}
         isSidebarOpen={isSidebarOpen}
         isDescriptionOpen={isDescriptionOpen}
         setIsDescriptionOpen={setIsDescriptionOpen}

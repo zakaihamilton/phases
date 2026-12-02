@@ -13,12 +13,7 @@ import {
   createMistPatches,
 } from "./sceneData";
 
-const PhaseVisualizer = ({
-  phase,
-  isExpanded,
-  isSuperExpanded,
-  isDescriptionOpen,
-}) => {
+const PhaseVisualizer = ({ phase, isDescriptionOpen }) => {
   const canvasRef = useRef(null);
   const phaseRef = useRef(phase);
 
@@ -131,14 +126,8 @@ const PhaseVisualizer = ({
     return () => cancelAnimationFrame(animationFrameId);
   }, []);
 
-  const widthClass = isSuperExpanded
-    ? styles.canvasMaxWidthSuper
-    : isExpanded
-      ? styles.canvasMaxWidthExpanded
-      : styles.canvasMaxWidthNormal;
-
   return (
-    <div className={`${styles.canvasWrapper} ${widthClass}`}>
+    <div className={styles.canvasWrapper}>
       <div
         className={styles.canvasGlow}
         style={{

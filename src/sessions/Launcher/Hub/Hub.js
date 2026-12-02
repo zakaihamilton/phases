@@ -1,4 +1,3 @@
-import React from "react";
 import sessions from "../../sessions";
 import styles from "./Hub.module.css";
 

@@ -7,18 +7,12 @@ import { useEffect } from "react";
  * @param {number} props.activePhaseId - Current active phase ID
  * @param {Function} props.setActivePhaseId - Setter for active phase ID
  * @param {Array} props.phases - List of all phases
- * @param {boolean} props.isSidebarOpen - Current state of sidebar visibility
- * @param {Function} props.setIsSidebarOpen - Setter for sidebar visibility
- * @param {boolean} props.isDescriptionOpen - Current state of description panel visibility
  * @param {Function} props.setIsDescriptionOpen - Setter for description panel visibility
  */
 export function useNavigation({
   activePhaseId,
   setActivePhaseId,
   phases,
-  isSidebarOpen,
-  setIsSidebarOpen,
-  isDescriptionOpen,
   setIsDescriptionOpen,
 }) {
   // Initial load and hash change listener
@@ -28,7 +22,7 @@ export function useNavigation({
       const parts = hash.split("/");
       if (parts[0] === "bakery-route") {
         const id = parseInt(parts[1], 10);
-        if (!isNaN(id)) {
+        if (!Number.isNaN(id)) {
           if (phases.some((p) => p.id === id)) {
             setActivePhaseId(id);
           }

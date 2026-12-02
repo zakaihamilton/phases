@@ -40,8 +40,8 @@
 }
 
 .narrative-panel.hud-hidden {
-  opacity: 0 !important;
-  pointer-events: none !important;
+  opacity: 0;
+  pointer-events: none;
   visibility: hidden;
   transform: translate(-50%, -45%) scale(0.98);
 }
@@ -230,8 +230,8 @@
     max-width: calc(100% - 30px);
     width: calc(100% - 30px);
     top: 15px;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
+    left: 50%;
+    transform: translateX(-50%);
     padding: 1.2rem;
   }
 
@@ -245,17 +245,17 @@
     padding: 12px;
   }
 
-  .side-panel {
+  .narrative-panel.side-panel {
     top: 20px;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
+    left: 50%;
+    transform: translateX(-50%);
     text-align: center;
   }
 
-  .center-panel {
+  .narrative-panel.center-panel {
     top: 40%;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 }
 

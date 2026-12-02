@@ -1,15 +1,11 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import React from "react";
 import styles from "./NavigationControls.module.css";
 
 export default function NavigationControls({
   prevStepFn,
   nextStepFn,
   currentScene,
-  isAnimating,
   hudVisible,
-  scenesCount,
-  purificationStep,
 }) {
   return (
     <div

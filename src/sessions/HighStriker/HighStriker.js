@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import NarrativePanel from "./components/NarrativePanel";
 import NavigationControls from "./components/NavigationControls";
 import TopRightControls from "./components/TopRightControls";
@@ -32,7 +32,6 @@ export default function HighStriker() {
   const [initialState] = useState(getInitialState);
   const [currentScene, setCurrentScene] = useState(initialState.scene);
   const [purificationStep, setPurificationStep] = useState(initialState.step);
-  const [isAnimating, setIsAnimating] = useState(false);
   const [hudVisible, setHudVisible] = useState(true);
 
   useEffect(() => {
@@ -119,8 +118,6 @@ export default function HighStriker() {
       const engine = engineRef.current;
       if (!engine) return;
 
-      const completeAnim = () => setIsAnimating(false);
-
       // Keep active target level dynamically attached in scene 4
       if (nextScene >= 3 && nextScene < 5) {
         engine.activeTargetLevel = towerLevels[nextStep].id;
@@ -131,26 +128,18 @@ export default function HighStriker() {
       if (nextScene === 0) {
         engine.playSequence("RESET_IDLE", 0, null);
       } else if (nextScene === 1) {
-        setIsAnimating(true);
-        engine.playSequence("WINDUP", 0, completeAnim);
+        engine.playSequence("WINDUP", 0, null);
       } else if (nextScene === 2) {
         if (currentScene === 3) engine.puckY = 0;
-        setIsAnimating(true);
-        engine.playSequence("SWING_IMPACT", 0, completeAnim);
+        engine.playSequence("SWING_IMPACT", 0, null);
       } else if (nextScene === 3) {
-        setIsAnimating(true);
         if (engine.animState === "IDLE" || engine.animState === "WINDUP_HOLD") {
           engine.hammerAngle = Math.PI * 0.85;
         }
-        engine.playSequence("SHOOT", 1.0, completeAnim);
+        engine.playSequence("SHOOT", 1.0, null);
       } else if (nextScene === 4) {
-        setIsAnimating(true);
         const level = towerLevels[nextStep];
-        engine.playSequence(
-          "FULL_HIT",
-          level ? level.ratio : 1.0,
-          completeAnim,
-        );
+        engine.playSequence("FULL_HIT", level ? level.ratio : 1.0, null);
       } else if (nextScene === 5) {
         engine.playSequence("CONCLUSION", 0, null);
       }
@@ -250,10 +239,7 @@ export default function HighStriker() {
         prevStepFn={prevStepFn}
         nextStepFn={nextStepFn}
         currentScene={currentScene}
-        isAnimating={isAnimating}
         hudVisible={hudVisible}
-        scenesCount={scenes.length}
-        purificationStep={purificationStep}
       />
     </div>
   );

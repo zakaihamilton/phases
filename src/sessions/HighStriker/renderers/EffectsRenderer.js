@@ -74,7 +74,7 @@ export const drawPuckTrail = (ctx, engine) => {
   const colors = engine.interpolatePhaseColors(displayStep);
 
   ctx.save();
-  puckTrail.forEach((t, i) => {
+  puckTrail.forEach((t) => {
     const y = baseY - t.y;
     const alpha = t.life * 0.4;
     const size = 20 * t.life;

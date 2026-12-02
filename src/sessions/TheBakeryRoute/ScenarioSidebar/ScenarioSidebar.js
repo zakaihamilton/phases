@@ -1,11 +1,10 @@
-import React from "react";
 import styles from "./ScenarioSidebar.module.css";
 
 const ScenarioSidebar = ({ phases, activePhaseId, setActivePhaseId }) => {
   return (
     <div className={styles.timelineContainer}>
       <div className={styles.progressLine} />
-      {phases.map((phase, index) => (
+      {phases.map((phase) => (
         <div key={phase.id} className={styles.dotWrapper}>
           <button
             type="button"

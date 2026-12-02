@@ -1,5 +1,4 @@
-import { Eye, EyeOff, Maximize } from "lucide-react";
-import React from "react";
+import { Eye, EyeOff } from "lucide-react";
 import styles from "./TopRightControls.module.css";
 
 export default function TopRightControls({ hudVisible, setHudVisible }) {

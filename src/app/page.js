@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Launcher from "@/sessions/Launcher";
 import sessions from "@/sessions/sessions";
 
